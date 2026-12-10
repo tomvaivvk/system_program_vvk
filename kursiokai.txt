@@ -1,0 +1,6 @@
+Vardas Pavarde ND1 ND2 ND3 ND4 ND5 Egz
+Arvydas Sabonis 8 9 10 6 10 9
+Rimas Kurtinaitis 7 10 8 5 4 6
+Jonas Jonaitis 10 8 9 7 8 9
+Ona Onaite 4 5 6 4 5 5
+Ieva Ievaite 9 8 10 9 10 10

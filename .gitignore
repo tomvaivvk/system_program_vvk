@@ -1,0 +1,12 @@
+build/
+cmake-build-*/
+gui/bin/
+gui/obj/
+data/
+results/
+results_v1/
+*.exe
+*.o
+*.obj
+studentai_*.txt
+studentai[0-9]*.txt

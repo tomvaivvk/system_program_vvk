@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(StudentuRezultatai LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(studentai_v01 v0.1/main.cpp)
+add_executable(studentai_v02 v0.2/main.cpp)
+add_executable(studentai_v10 v1.0/main.cpp)
+
+if(MSVC)
+    foreach(target studentai_v01 studentai_v02 studentai_v10)
+        target_compile_options(${target} PRIVATE /W4 /permissive-)
+    endforeach()
+else()
+    foreach(target studentai_v01 studentai_v02 studentai_v10)
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endforeach()
+endif()
