@@ -39,3 +39,4 @@ dotnet run --project .\gui\StudentResultsGui.csproj
 ```
 
 
+dotnet run --project .\gui\tomas_vaitkus.csproj
