@@ -25,26 +25,9 @@ Paleidus programą pasirinkite `1` (rankinis įvedimas), `2` (generavimas) arba 
 - Vektoriui papildomai lyginami paprastas ciklas, `std::partition` ir `std::stable_partition`.
 - Atminties sąnaudos yra apytikris įvertis: `vector` atveju įskaičiuojama alokuota `Student` vietų talpa, o kituose konteineriuose – aktyvūs `Student` objektai; pridedamos vardų ir ND talpos. `list` mazgų, `deque` blokų, alokatoriaus bei algoritmo laikinų buferių papildomos sąnaudos neįskaičiuotos. Vektoriaus talpa po `erase` susitraukti neprivalo, todėl strategijų palyginimas rodo ir šios talpos įtaką. Atlikite kelis paleidimus ir rezultatus vertinkite pagal savo kompiuterio konfigūraciją; README tyčia nepateikia išgalvotų spartos skaičių.
 
-## Sukūrimas (Build)
-
-Reikalingas C++17 palaikantis kompiliatorius ir CMake 3.16 arba naujesnis.
-
-```powershell
-cmake -S . -B build
-cmake --build build --config Release
-```
-
-Windows Visual Studio generatoriuje vykdomieji failai paprastai atsiranda `build/Release/` kataloge; kitose konfigūracijose – `build/`.
-
-## Grafinė sąsaja (Windows Forms)
-
-`gui/StudentResultsGui.csproj` yra atskira Windows Forms grafinės sąsajos programa. Reikalingas .NET 8 SDK ir Windows Desktop palaikymas. Paleiskite iš PowerShell arba Visual Studio terminalo:
-
 ```powershell
 dotnet run --project .\gui\StudentResultsGui.csproj
 ```
-
-Viršutinėje įvesties `TextBox` srityje galima įrašyti arba įklijuoti studentų eilutes (vardas, pavardė, ND pažymiai ir paskutinis egzamino pažymys) arba pasirinkti tekstinį failą mygtuku „Atidaryti failą...“. Antraštės eilutė praleidžiama. Pasirinkite vidurkį arba medianą ir spauskite „Skaičiuoti“; surikiuoti rezultatai rodomi apatinėje `TextBox` srityje. Mygtukas „Išsaugoti rezultatą...“ leidžia pasirinkti išvesties failo vietą.
 
 ## Paleidimas ir komandos
 
@@ -55,26 +38,4 @@ Viršutinėje įvesties `TextBox` srityje galima įrašyti arba įklijuoti stude
 .\build\Release\studentai_v10.exe data\studentai_1000.txt all results_v1
 ```
 
-Jeigu CMake sukuria vykdomuosius failus tiesiogiai `build/` kataloge, pakeiskite kelią į `.\build\studentai_v0X.exe`.
 
-- Komanda `v0.2 generate [katalogas]` sukuria visus penkis failus. 10 mln. įrašų failas užima daug vietos ir gali būti kuriamas ilgai, todėl generavimas paleidžiamas tik vartotojui paprašius.
-- Komanda `v0.2 <failas> <all|vector|list|deque> [rezultatų katalogas]` matuoja pasirinktą konteinerį.
-- Komanda `v1.0` priima tokius pačius failo, konteinerio ir rezultatų katalogo argumentus.
-
-Duomenų generavimo ir matavimo laikai išvedami į konsolę milisekundėmis. Pakartojamų bandymų išvestį galima nukreipti į atskirus tekstinius failus, pavyzdžiui:
-
-```powershell
-.\build\Release\studentai_v02.exe data\studentai_1000.txt all results *> v02_1000.txt
-```
-
-Fiksuokite kompiuterio procesoriaus / atminties konfigūraciją, kompiliatoriaus versiją ir `Release` konfigūraciją, o kiekvienam failo dydžiui bandymus kartokite kelis kartus. Generavimo laiką pateikia `generate` komanda; likusių fazių matavimai pateikiami vykdant benchmark komandą.
-
-## Rezultatų / leidimų suvestinė
-
-| Etapas | Terminas | Ką atlikti / palyginti | Rezultatai |
-|---|---|---|---|
-| v0.1 | 2026-10-01 | Klasė, Rule of Three, įvedimas, atsitiktiniai pažymiai, vidurkis/mediana, failas | Užfiksuoti testų paleidimuose |
-| v0.2 | 2026-10-15 | 5 dydžių duomenys, 2 grupės, failų ir STL konteinerių testai | Užfiksuoti kiekvienam failui |
-| v1.0 | 2026-10-31 | Dvi dalijimo strategijos, atminties įvertis, vektoriaus algoritmai | Užfiksuoti kiekvienam konteineriui / algoritmui |
-
-Prieš pateikimą įkelkite į GitHub tik šaltinio failus, `CMakeLists.txt`, `README.md` ir, jei reikia, nedidelį testinį duomenų failą. Dideli sugeneruoti duomenų rinkiniai ir `build/` katalogas neturėtų būti keliami. GitHub repozitorijas, žymas ir leidimus (angl. *releases*) sukurkite atskirai pagal kurso reikalavimus.
